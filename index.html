@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Dom</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+     <section class="flex p-10 gap-20">
+
+                    <div class="flex-1 p-4 rounded-lg bg-slate-200">
+
+                        <h2 class="font-medium text-xl mb-2">Updeting Text Using Dom</h2>
+
+                        <p  class="font-semibold text-2xl">"<span id="update-txt">Demo Text</span>"</p>
+
+                        <div class="flex justify-start gap-4 items-center">
+                            
+                        <fieldset class="fieldset">
+                        <legend class="fieldset-legend">What you want to update..</legend>
+
+                        <input id="input-txt" type="text" class="input" 
+                        
+                        placeholder="Type here" />
+                        <p class="label">Input text</p>
+                        </fieldset>
+
+                        <button id="btn" class="btn btn-success h-9" >Update</button>
+                        </div>
+
+                    </div>
+
+                    <div class="flex-1 p-4 rounded-lg bg-slate-200">
+
+                        <h2 class="font-medium text-xl mb-2">Updeting Text Using Dom</h2>
+
+                        <p class="font-semibold text-2xl">"<span id="text-update">Demo text</span>"</p>
+
+                        <div class="flex justify-start gap-4 items-center">
+                        <fieldset class="fieldset">
+                        <legend class="fieldset-legend">What you want to update.</legend>
+
+                        <input id="txt-input" type="text" class="input" placeholder="Type somthing.." />
+
+                        <p class="label">Input text</p>
+                        </fieldset>
+                        <button id="update-btn" class="btn btn-success h-9" disabled>Update</button>
+                        </div>
+
+                    </div>
+
+    </section>
+
+    <section>
+        <!-- Main Area container -->
+        <div class="w-full bg-slate-200 p-5 flex px-20">
+
+            <div class="flex-1 gap-10 grid lg:grid-cols-2 md:grid-cols-1 xl:grid-cols-3">
+
+                    <!-- triangle section -->
+                <div class="card bg-base-200 w-96 shadow-sm pt-4">
+                    <figure>
+                        <img
+                        src="images/triangle.png"
+                        alt="triangle" />
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title text-2xl">Triangle Calculate</h2>
+                        <p class="text-center text-lg">Area (A) = 0.5 x b x h</p>
+
+                        <div class="flex m-4 justify-center items-center">
+
+                            <input id="base-tri" class="w-24 p-2 rounded-md text-xl font-bold input validator" required type="number" placeholder="b">
+                            <span class="font-medium text-xl mr-5">cm</span>
+
+                            <input id="high-tri" class="w-24 p-2 rounded-md text-xl font-bold input validator"  required type="number" placeholder="h">
+                            <span class="font-medium text-xl">cm</span>
+
+                        </div>
+                        <p class="text-xl">Area of Triangle: <span id="update-tri">0</span><span>cm</span><sup>2</sup></p>
+
+                        <div class="card-actions justify-end">
+                            <button onclick="calculateTRI('base-tri','high-tri','update-tri')" id="btn-tri" class="btn btn-primary w-full">Calculate</button>
+                        </div>
+
+                    </div>
+                </div>
+                    <!-- rectangle section -->
+                <div class="card bg-base-200 w-96 shadow-sm pt-4">
+                    <figure>
+                        <img
+                        src="images/rectangle.png"
+                        alt="triangle" />
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title text-2xl">Triangle Calculate</h2>
+                        <p class="text-center text-lg">Area (A) = 0.5 x b x h</p>
+
+                        <div class="flex m-4 justify-center items-center">
+
+                            <input id="base-rec" class="w-24 p-2 rounded-md text-xl font-bold input validator" required type="number" placeholder="b">
+                            <span class="font-medium text-xl mr-5">cm</span>
+
+                            <input id="high-rec" class="w-24 p-2 rounded-md text-xl font-bold input validator"  required type="number" placeholder="h">
+                            <span class="font-medium text-xl">cm</span>
+
+                        </div>
+                        <p class="text-xl">Area of Triangle: <span id="update-rec">0</span><span>cm</span><sup>2</sup></p>
+
+                        <div class="card-actions justify-end">
+                            <button onclick="calculateTRI('base-rec','high-rec','update-rec')" id="btn-rec" class="btn btn-primary w-full">Calculate</button>
+                        </div>
+
+                    </div>
+                </div>
+                    <!-- parallelogram section -->
+                <div class="card bg-base-200 w-96 shadow-sm pt-4">
+                    <figure>
+                        <img
+                        src="images/parallelogram.png"
+                        alt="triangle" />
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title text-2xl">Parallelogram Calculate</h2>
+                        <p class="text-center text-lg">Area (A) = 0.5 x b x h</p>
+
+                        <div class="flex m-4 justify-center items-center">
+
+                            <input id="base-para" class="w-24 p-2 rounded-md text-xl font-bold input validator" required type="number" placeholder="b">
+                            <span class="font-medium text-xl mr-5">cm</span>
+
+                            <input id="high-para" class="w-24 p-2 rounded-md text-xl font-bold input validator"  required type="number" placeholder="h">
+                            <span class="font-medium text-xl">cm</span>
+
+                        </div>
+                        <p class="text-xl">Area of Triangle: <span id="update-para">0</span><span>cm</span><sup>2</sup></p>
+
+                        <div class="card-actions justify-end">
+                            <button onclick="calculateTRI('base-para','high-para','update-para')" id="btn-para" class="btn btn-primary w-full">Calculate</button>
+                        </div>
+
+                    </div>
+                </div>
+                    <!-- rhombus section -->
+                <div class="card bg-base-200 w-96 shadow-sm pt-4">
+                    <figure>
+                        <img
+                        src="images/rhombus.png"
+                        alt="triangle" />
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title text-2xl">Rhombus Calculate</h2>
+                        <p class="text-center text-lg">Area (A) = 0.5 x b x h</p>
+
+                        <div class="flex m-4 justify-center items-center">
+
+                            <input id="base-rhom" class="w-24 p-2 rounded-md text-xl font-bold input validator" required type="number" placeholder="b">
+                            <span class="font-medium text-xl mr-5">cm</span>
+
+                            <input id="high-rhom" class="w-24 p-2 rounded-md text-xl font-bold input validator"  required type="number" placeholder="h">
+                            <span class="font-medium text-xl">cm</span>
+
+                        </div>
+                        <p class="text-xl">Area of Triangle: <span id="update-rhom">0</span><span>cm</span><sup>2</sup></p>
+
+                        <div class="card-actions justify-end">
+                            <button onclick="calculateTRI('base-rhom','high-rhom','update-rhom')" id="btn-rhom" class="btn btn-primary w-full">Calculate</button>
+                        </div>
+
+                    </div>
+                </div>
+                    <!-- pentagon section -->
+                <div class="card bg-base-200 w-96 shadow-sm pt-4">
+                    <figure>
+                        <img
+                        src="images/pentagon.png"
+                        alt="triangle" />
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title text-2xl">Pentagon Calculate</h2>
+                        <p class="text-center text-lg">Area (A) = 0.5 x b x h</p>
+
+                        <div class="flex m-4 justify-center items-center">
+
+                            <input id="base-pent" class="w-24 p-2 rounded-md text-xl font-bold input validator" required type="number" placeholder="b">
+                            <span class="font-medium text-xl mr-5">cm</span>
+
+                            <input id="high-pent" class="w-24 p-2 rounded-md text-xl font-bold input validator"  required type="number" placeholder="h">
+                            <span class="font-medium text-xl">cm</span>
+
+                        </div>
+                        <p class="text-xl">Area of Triangle: <span id="update-pent">0</span><span>cm</span><sup>2</sup></p>
+
+                        <div class="card-actions justify-end">
+                            <button onclick="calculateTRI('btn-pent','high-pent','update-pent')" id="btn-pent" class="btn btn-primary w-full">Calculate</button>
+                        </div>
+
+                    </div>
+                </div>
+                    <!-- ellipse section -->
+                <div class="card bg-base-200 w-96 shadow-sm pt-4">
+                    <figure>
+                        <img
+                        src="images/ellipse.png"
+                        alt="triangle" />
+                    </figure>
+                    <div class="card-body">
+                        <h2 class="card-title text-2xl">Ellipse Calculate</h2>
+                        <p class="text-center text-lg">Area (A) = 0.5 x b x h</p>
+
+                        <div class="flex m-4 justify-center items-center">
+
+                            <input id="base-elli" class="w-24 p-2 rounded-md text-xl font-bold input validator" required type="number" placeholder="b">
+                            <span class="font-medium text-xl mr-5">cm</span>
+
+                            <input id="high-elli" class="w-24 p-2 rounded-md text-xl font-bold input validator"  required type="number" placeholder="h">
+                            <span class="font-medium text-xl">cm</span>
+
+                        </div>
+                        <p class="text-xl">Area of Triangle: <span id="update-elli">0</span><span>cm</span><sup>2</sup></p>
+
+                        <div class="card-actions justify-end">
+                            <button onclick="calculateTRI('base-elli','high-elli','update-elli')" id="btn-elli" class="btn btn-primary w-full">Calculate</button>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="w-90 bg-orange-200 h-[500px] text-center p-4 font-medium text-xl rounded-lg border-blue-300 border-[2px]">
+                <h3>Area Calculator</h3>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <script src="JS/script.js"></script>
+    <script src="JS/calculate.js"></script>       
+</body>
+</html>
